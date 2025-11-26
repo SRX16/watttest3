@@ -1,0 +1,9 @@
+{
+  "name": "Water Refilling Station",
+  "short_name": "WaterApp",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#006400"
+
+}

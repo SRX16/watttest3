@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Refilling Station</title>
+
+<!-- CSS -->
+ <link rel="icon" type="image/x-icon" href="1.png">
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#006400">
+
+</head>
+
+<body>
+
+<header>
+    <h1>Lists</h1>
+</header>
+
+<!-- WRAP TABLE + TOTALS FOR PDF -->
+<div id="pdfContainer">
+
+    <!-- MAIN TABLE -->
+    <div class="table-wrapper">
+        <table class="excel-table" id="mainTable">
+            <thead>
+                <tr>
+                    <th class="col-row">#</th>
+                    <th class="col-address">Address</th>
+                    <th class="col-type">M/A</th>
+                    <th class="col-price">Price</th>
+                    <th class="col-qty">Qty</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Rows inserted dynamically by JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TOTALS TABLE (3 Columns) -->
+   <div class="totals-wrapper">
+    <div class="total-column">
+        <span>Total Sales:</span>
+        <span id="grandTotal">0.00</span>
+    </div>
+    <div class="total-column">
+        <span>Total Gallons:</span>
+        <span id="totalQuantity">0</span>
+    </div>
+    <div class="total-column">
+        <span>Salary:</span>
+        <input type="number" id="salary" value="0">
+        <span>Total Income:</span>
+        <span id="totalIncome">0.00</span>
+    </div>
+</div>
+
+<!-- ACTION BUTTONS -->
+<div style="margin-top: 15px;">
+    <button onclick="clearData()" style="padding: 6px 12px; cursor:pointer;">Clear All Orders</button>
+    <button onclick="exportPDF()" style="padding: 6px 12px; cursor:pointer;">Export PDF</button>
+</div>
+
+<!-- JS LIBRARIES -->
+<script src="jspdf.umd.min.js"></script>
+<script src="jspdf.plugin.autotable.min.js"></script>
+
+
+<!-- MAIN SCRIPT -->
+<script src="script.js"></script>
+
+<!-- SERVICE WORKER REGISTRATION -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log("Service Worker registered"))
+    .catch(err => console.log("Service Worker failed:", err));
+}
+</script>
+
+</body>
+</html>
